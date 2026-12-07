@@ -1,7 +1,13 @@
+import { Hero } from "@/components/hero";
+import { Navbar } from "@/components/navbar";
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+      </main>
+    </>
   );
 }

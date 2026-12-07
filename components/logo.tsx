@@ -53,7 +53,7 @@ export function Logo({ className, showTagline = false, compact = false }: LogoPr
         <span
           className={cn(
             "font-heading font-bold uppercase tracking-[0.06em] text-white",
-            compact ? "text-xl" : "text-2xl",
+            compact ? "text-lg sm:text-xl" : "text-xl sm:text-2xl",
           )}
         >
           Jacob&apos;s <span className="text-orange">Roofing</span>
