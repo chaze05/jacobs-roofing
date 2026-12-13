@@ -1,6 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { Logo } from "@/components/logo";
@@ -34,6 +40,13 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -110,6 +123,11 @@ export function Navbar() {
           : "border-transparent bg-transparent",
       )}
     >
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: reduceMotion ? scrollYProgress : smoothProgress }}
+        className="absolute inset-x-0 bottom-0 z-10 h-0.5 origin-left bg-orange"
+      />
       <div className={cn(shellClass, "flex h-20 items-center justify-between gap-6 lg:h-24")}>
         <Logo compact />
 
