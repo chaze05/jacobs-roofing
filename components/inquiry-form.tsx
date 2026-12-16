@@ -10,7 +10,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ViberIcon, WhatsAppIcon } from "@/components/icons";
 import { business } from "@/data/business";
@@ -60,6 +60,7 @@ export function InquiryForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [serverMessage, setServerMessage] = useState("");
   const [fallbackValues, setFallbackValues] = useState<InquiryFormValues | null>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -143,6 +144,15 @@ export function InquiryForm() {
       );
     }
   });
+
+  useEffect(() => {
+    if (status !== "fallback" && status !== "error") return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    feedbackRef.current?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "center",
+    });
+  }, [status]);
 
   const busy = status === "submitting";
   const showFeedback = status === "fallback" || status === "error";
@@ -409,6 +419,7 @@ export function InquiryForm() {
 
         {showFeedback ? (
           <div
+            ref={feedbackRef}
             role="alert"
             className="rounded-2xl border border-orange/35 bg-orange/10 p-4 sm:p-5"
           >

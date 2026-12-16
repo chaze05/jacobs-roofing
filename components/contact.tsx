@@ -151,31 +151,36 @@ export function Contact() {
               delay={0.1}
               className="rounded-3xl border border-white/10 bg-charcoal p-6 text-white shadow-card sm:p-7"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-center gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange/15 text-orange">
                   <Clock className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="w-full">
+                <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/45">
                     Business Hours
                   </p>
-                  <dl className="mt-3 space-y-2.5">
-                    {business.hours.map((item) => (
-                      <div
-                        key={item.days}
-                        className="flex items-center justify-between gap-4 border-b border-white/10 pb-2.5 last:border-0 last:pb-0"
-                      >
-                        <dt className="text-sm text-white/65">{item.days}</dt>
-                        <dd className="text-sm font-bold text-white">{item.time}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-4 text-xs leading-relaxed text-white/45">
-                    You can send an inquiry anytime using the form — we&apos;ll get back
-                    to you during business hours.
+                  <p className="mt-1 font-heading text-2xl font-bold uppercase leading-none text-white">
+                    Plan your visit.
                   </p>
                 </div>
               </div>
+              <dl className="mt-5 space-y-2.5">
+                {business.hours.map((item) => (
+                  <div
+                    key={item.days}
+                    className="flex items-center justify-between gap-4 border-b border-white/10 pb-2.5 last:border-0 last:pb-0"
+                  >
+                    <dt className="text-sm text-white/65">{item.days}</dt>
+                    <dd className="whitespace-nowrap text-sm font-bold text-white">
+                      {item.time}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-xs leading-relaxed text-white/45">
+                You can send an inquiry anytime using the form — we&apos;ll get back to
+                you during business hours.
+              </p>
             </Reveal>
           </div>
 

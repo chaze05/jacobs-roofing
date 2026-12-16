@@ -147,7 +147,7 @@ export function Hero() {
         >
           <motion.div variants={fadeUp} className="flex items-center gap-3">
             <span className="h-px w-10 bg-orange" aria-hidden="true" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-orange sm:text-xs">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-orange sm:text-xs sm:tracking-[0.32em]">
               Roofing Supplier · Orani, Bataan
             </p>
           </motion.div>
@@ -178,10 +178,13 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-heading text-lg font-semibold uppercase tracking-[0.14em] sm:text-xl"
+            className="mt-6 flex flex-col items-start gap-1 font-heading text-lg font-semibold uppercase tracking-[0.14em] sm:flex-row sm:items-center sm:gap-x-3 sm:gap-y-2 sm:text-xl"
           >
             <span className="text-white">Jacob&apos;s Roofing</span>
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-orange" />
+            <span
+              aria-hidden="true"
+              className="hidden h-1.5 w-1.5 rounded-full bg-orange sm:block"
+            />
             <span className="text-white/65">Tibay. Ganda. Sigurado.</span>
           </motion.div>
 

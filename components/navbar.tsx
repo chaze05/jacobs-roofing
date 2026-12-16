@@ -115,7 +115,8 @@ export function Navbar() {
   const solidHeader = scrolled || menuOpen;
 
   return (
-    <header
+    <>
+      <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
         solidHeader
@@ -183,6 +184,7 @@ export function Navbar() {
           </button>
         </div>
       </div>
+      </header>
 
       <AnimatePresence>
         {menuOpen ? (
@@ -277,6 +279,6 @@ export function Navbar() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
