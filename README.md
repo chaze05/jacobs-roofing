@@ -6,6 +6,13 @@ A production-ready, conversion-focused website for **Jacob's Roofing**, a roofin
 
 Built with Next.js (App Router), React, TypeScript, Tailwind CSS v4, Motion for React, Lucide React, React Hook Form and Zod.
 
+## Live site
+
+- **Production (Vercel):** https://jacobs-roofing-rouge.vercel.app
+- **GitHub repository:** https://github.com/chaze05/jacobs-roofing
+- **Vercel project:** `chaze05s-projects/jacobs-roofing` (connected to the GitHub repo; `main` is the production branch)
+- **Verify deployment:** `npx vercel ls jacobs-roofing`
+
 ---
 
 ## What's included
@@ -133,7 +140,7 @@ The site runs without any environment variables. Configure them for production:
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical site URL, e.g. `https://jacobs-roofing.vercel.app` or `https://yourdomain.com`. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is detected automatically if unset. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical site URL, e.g. `https://jacobs-roofing-rouge.vercel.app` or `https://yourdomain.com`. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is detected automatically if unset. |
 | `RESEND_API_KEY` | Optional | Resend API key. Required for email delivery of inquiries. |
 | `INQUIRY_TO_EMAIL` | Optional | Recipient inbox for submitted inquiries (required with `RESEND_API_KEY`). |
 | `INQUIRY_FROM_EMAIL` | Optional | Verified Resend sender, e.g. `Jacob's Roofing Website <inquiries@yourdomain.com>`. Defaults to `Jacob's Roofing Website <onboarding@resend.dev>`. |
